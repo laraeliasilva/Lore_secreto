@@ -2,7 +2,7 @@ import random
 import time
 print("Bem vindo(a) ao jogo" )
 time.sleep(2)
-segredo = random.randint(1,10)   # inteiro de 1 ate 20
+segredo = random.randint(1,10)   
 print("Sua Lore, já foi sorteada!")
 time.sleep(2)
 while True:
