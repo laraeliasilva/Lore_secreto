@@ -6,7 +6,7 @@ time.sleep(2)
 nome = input("Digite o seu nome:")
 print(f'Boa sorte {nome}')
 time.sleep(2)
-segredo = random.randint(1,10)   
+segredo = random.randint(1,20) 
 print("Sua Lore, já foi sorteada!")
 time.sleep(2)
 tentativas = 0
