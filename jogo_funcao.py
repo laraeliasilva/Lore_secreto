@@ -37,7 +37,7 @@ def jogar (max_tentativas):
         else:
             return tentativas
     else:
-        print("Derrota")
+        print(f"Derrota! Sua lore sorteada era {segredo}")
         return None
 
 def jogar_niveis():
