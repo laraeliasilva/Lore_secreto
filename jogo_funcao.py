@@ -40,6 +40,25 @@ def jogar (max_tentativas):
         print("Derrota")
         return None
 
+def jogar_niveis():
+    """Percorre os níveis em ordem.
+    Devolve o total de tentativas se o jogador vencer todos,
+    ou None se ele perder em algum nível."""
+    limites = [8, 6, 4]   # tentativas permitidas em cada nível
+    total = 0
+
+    for numero, max_tentativas in enumerate(limites, start=1):
+        print(f"--- Nível {numero} ({max_tentativas} tentativas) ---")
+        tentativas = jogar(max_tentativas)
+
+        if tentativas is None:
+            return None
+
+        total += tentativas
+        print(f"Você passou do nível {numero}!")
+
+    return total
+
 
 def mostrar_resultado(nome, tentativas):
     """Mostra a mensagem de vitória e o total de tentativas."""
@@ -49,8 +68,9 @@ def mostrar_resultado(nome, tentativas):
 
 # ---------- Programa principal ----------
 nome = boas_vindas()
-tentativas = jogar(8)
-if tentativas is None:
+total = jogar_niveis()
+
+if total is None:
     print("Fim de jogo")
 else:
- mostrar_resultado(nome,tentativas)
+    mostrar_resultado(nome, total)
