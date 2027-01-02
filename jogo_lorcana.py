@@ -1,12 +1,11 @@
 import random
 import time
 
-# ---------- Configurações ----------
-LORE_MAXIMO = 20 # o Lore secreto é sorteado de 1 até este número
-PAUSA = 2          # segundos de espera entre as mensagens
+LORE_MAXIMO = 20   
+PAUSA = 2          
+lista_ranking = [] 
 
 
-# ---------- Funções ----------
 def boas_vindas():
     """Mostra a mensagem inicial e pergunta o nome do jogador."""
     print("Bem vindo(a) ao jogo")
@@ -17,9 +16,10 @@ def boas_vindas():
     return nome
 
 
-def jogar (max_tentativas):
-    """Sorteia o Lore e repete os palpites até o jogador acertar.
-    Devolve quantas tentativas ele usou."""
+def jogar(max_tentativas):
+    """Sorteia o Lore e repete os palpites até o jogador acertar
+    ou as tentativas acabarem.
+    Devolve quantas tentativas ele usou, ou None se perdeu."""
     segredo = random.randint(1, LORE_MAXIMO)
     print("Sua Lore já foi sorteada!")
     time.sleep(PAUSA)
@@ -28,7 +28,6 @@ def jogar (max_tentativas):
     while tentativas < max_tentativas:
         palpite = int(input("Quanto de lore você acha que a carta sorteada tem? "))
         tentativas += 1
-
 
         if palpite > segredo:
             print("Esta lore é menor.")
@@ -39,6 +38,7 @@ def jogar (max_tentativas):
     else:
         print(f"Derrota! Sua lore sorteada era {segredo}")
         return None
+
 
 def jogar_niveis():
     """Percorre os níveis em ordem.
@@ -66,11 +66,31 @@ def mostrar_resultado(nome, tentativas):
     print(f"Você teve {tentativas} tentativas.")
 
 
-# ---------- Programa principal ----------
-nome = boas_vindas()
-total = jogar_niveis()
+def ranking(nome, total):
+    """Adiciona o jogador à lista, ordena e mostra o ranking."""
+    jogador = (total, nome)
+    lista_ranking.append(jogador)
+    lista_ranking.sort()
 
-if total is None:
-    print("Fim de jogo")
-else:
-    mostrar_resultado(nome, total)
+    print("--- RANKING ---")
+    for posicao, (pontos, nome_jogador) in enumerate(lista_ranking, start=1):
+        print(f"{posicao}º {nome_jogador} - {pontos} tentativas")
+
+
+
+nome = boas_vindas()
+
+while True:
+    total = jogar_niveis()
+
+    if total is None:
+        print("Fim de jogo")
+    else:
+        mostrar_resultado(nome, total)
+        ranking(nome, total)
+
+    de_novo = input("Jogar de novo? (s/n) ")
+    if de_novo != "s":
+        break
+
+print("Obrigado por jogar!")
